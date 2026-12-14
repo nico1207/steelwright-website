@@ -1,35 +1,61 @@
-"""Build the Steelwright website's media from the trailer footage."""
-import os, shutil, subprocess
+"""Build the Steelwright website's media from the trailer footage.
+
+Reads the 60 fps 4K takes the trailer is cut from (TAKES) and the finished trailer (TRAILER), and writes
+assets/img, assets/video and assets/fonts. Needs Pillow and ffmpeg. Run: python tools/build_media.py
+"""
+import io, os, shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
-SRC = r'G:\Steelwright\Temp\agent\ultra'
 GAME = r'G:\Steelwright'
+TAKES = os.path.join(GAME, r'Temp\agent\trailer2\takes')
+TRAILER = os.path.join(GAME, r'Artifacts\Trailer\Steelwright-Publisher-4K60.mp4')
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
 FFMPEG = 'ffmpeg'
 for d in ('img', 'video', 'fonts'):
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
 
+# The takes are HEVC, BT.709, limited range. Convert colours explicitly so stills and clips match the trailer.
+TO_RGB = 'in_color_matrix=bt709:in_range=tv:out_range=pc'
+TO_709 = 'in_color_matrix=bt709:out_color_matrix=bt709:in_range=tv:out_range=tv'
+TAGS = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
+
+
+def take(name):
+    fixed = os.path.join(TAKES, f'{name}_fixed.mkv')
+    return fixed if os.path.exists(fixed) else os.path.join(TAKES, f'{name}.mkv')
+
+
+def frame(name, k):
+    """Frame k (60 fps index) of a take as a PIL image."""
+    png = subprocess.run([FFMPEG, '-v', 'error', '-i', take(name), '-vf',
+                          f'trim=start_frame={k}:end_frame={k + 1},scale=iw:ih:{TO_RGB},format=rgb24',
+                          '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'], check=True, capture_output=True).stdout
+    return Image.open(io.BytesIO(png)).convert('RGB')
+
+
+def run(*a):
+    subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', *map(str, a)], check=True)
+
+
+# Screenshots: (take, frame at 60 fps)
 stills = {
-    'hero': 'dusk/0020', 'refinery-night': 'dusk/0182', 'crew': 'crew/0036', 'crew-plant': 'crew/0107',
-    'river': 'river/0070', 'vista': 'vista/0046', 'falls': 'falls/0046', 'meadow': 'light/0017',
-    'fell': 'fell/0072', 'saw': 'saw/0030', 'mine': 'mine/0068', 'anvil': 'forge/0031',
-    'casting': 'copper/0039', 'ingots': 'copper/0078', 'crusher': 'hand/0026', 'steam-engine': 'engine/0080',
-    'flywheel': 'engine/0160', 'workshop-smoke': 'engine/0319', 'placement': 'build/0026',
-    'workshop': 'expand/0000', 'plant-growing': 'expand/0112', 'plant': 'expand/0225',
-    'powerhouse': 'late/0045', 'columns': 'late/0136', 'tower': 'late/0181', 'buggy': 'drive/0048',
-    'boat': 'boat/0050', 'blast': 'blast/0023', 'blast-cloud': 'blast/0046', 'oil-rig': 'ocean/0000',
-    'sea': 'sea/0016', 'refinery-dusk': 'dusk/0122',
+    'hero': ('dusk', 40), 'refinery-night': ('dusk_night', 480), 'crew': ('crew', 72), 'crew-plant': ('crew', 214),
+    'river': ('river', 140), 'vista': ('vista', 92), 'falls': ('falls', 92), 'fell': ('fell', 144), 'saw': ('saw', 60),
+    'mine': ('mine', 136), 'casting': ('copper', 78), 'ingots': ('copper', 156), 'steam-engine': ('engine', 160),
+    'flywheel': ('engine', 320), 'workshop-smoke': ('engine', 630), 'placement': ('build', 52), 'plant': ('expand', 450),
+    'powerhouse': ('late', 90), 'columns': ('late', 272), 'tower': ('late', 362), 'buggy': ('drive', 96),
+    'boat': ('boat', 100), 'blast': ('blast', 46), 'oil-rig': ('ocean', 0), 'sea': ('sea', 32),
 }
-for name, src in stills.items():
-    im = Image.open(os.path.join(SRC, src + '.jpg')).convert('RGB')
+for name, (src, k) in stills.items():
+    im = frame(src, k)
     for w, q in ((1920, 80), (960, 76)):
         im.resize((w, w * 9 // 16), Image.LANCZOS).save(os.path.join(OUT, 'img', f'{name}-{w}.webp'), quality=q, method=6)
     if name == 'hero':
         im.resize((1920, 1080), Image.LANCZOS).save(os.path.join(OUT, 'img', 'hero-1920.jpg'), quality=82, optimize=True, progressive=True)
+        hero = im
 
 # social preview 1200x630
-og = Image.open(os.path.join(SRC, 'dusk/0020.jpg')).convert('RGB')
-og = og.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652))
+og = hero.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652))
 logo = Image.open(os.path.join(GAME, r'Assets\Steelwright\Art\UI\TitleLogo.png')).convert('RGBA')
 shade = Image.new('RGBA', og.size, (0, 0, 0, 0))
 dr = ImageDraw.Draw(shade)
@@ -61,21 +87,29 @@ for fam, files in {
         shutil.copy(os.path.join(fontdir, fam, f), os.path.join(OUT, 'fonts', f))
     shutil.copy(os.path.join(fontdir, fam, 'OFL.txt'), os.path.join(OUT, 'fonts', f'OFL-{fam}.txt'))
 
-def run(*a):
-    subprocess.run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', *a], check=True)
+# Short silent 60 fps loops: (take, first frame, end frame or None, width, crf).
+# crew stops before its last frames (a black frame at 273); refinery starts after dusk_night's sun-to-moon
+# lighting cut (frames 210 and 223).
+# The seam is a cross-dissolve, never black: the clip plays frames [a + X, b) and its last X frames dissolve
+# into frames [a, a + X), so its last frame leads straight into its first.
+X = 30
+loops = {
+    'hero': ('expand', 0, None, 1920, 26), 'casting': ('copper', 0, None, 1280, 27), 'steam': ('engine', 0, None, 1280, 27),
+    'blast': ('blast', 0, None, 1280, 27), 'boat': ('boat', 0, None, 1280, 27), 'crew': ('crew', 0, 270, 1280, 27),
+    'refinery': ('dusk_night', 240, None, 1280, 27),
+}
+for name, (src, a, b, w, crf) in loops.items():
+    b = b or int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries',
+                                  'stream=nb_read_packets', '-of', 'csv=p=0', take(src)], capture_output=True, text=True).stdout)
+    body = (b - a - X) / 60
+    graph = (f'[0:v]scale={w}:-2:flags=lanczos:{TO_709},format=yuv420p,split[s1][s2];'
+             f'[s1]trim=start_frame={a + X}:end_frame={b},setpts=PTS-STARTPTS[body];'
+             f'[s2]trim=start_frame={a}:end_frame={a + X},setpts=PTS-STARTPTS[head];'
+             f'[body][head]xfade=transition=fade:duration={X / 60}:offset={body - X / 60:.4f},format=yuv420p[v]')
+    run('-i', take(src), '-filter_complex', graph, '-map', '[v]', '-r', 60, '-c:v', 'libx264', '-preset', 'slow',
+        '-crf', crf, '-an', *TAGS, '-movflags', '+faststart', os.path.join(OUT, 'video', f'{name}.mp4'))
 
-# short silent loops from frame sequences (fade at the seam)
-loops = {'hero': ('expand', 1920, 27), 'casting': ('copper', 1280, 28), 'steam': ('engine', 1280, 28),
-         'blast': ('blast', 1280, 28), 'boat': ('boat', 1280, 28), 'crew': ('crew', 1280, 28), 'refinery': ('dusk', 1280, 28)}
-for name, (folder, w, crf) in loops.items():
-    n = len([f for f in os.listdir(os.path.join(SRC, folder)) if f.endswith('.jpg')])
-    dur = n / 30
-    vf = f'scale={w}:-2:flags=lanczos,fade=t=in:st=0:d=0.4,fade=t=out:st={dur - 0.5:.2f}:d=0.5,format=yuv420p'
-    run('-framerate', '30', '-i', os.path.join(SRC, folder, '%04d.jpg'), '-vf', vf, '-c:v', 'libx264',
-        '-preset', 'slow', '-crf', str(crf), '-an', '-movflags', '+faststart', os.path.join(OUT, 'video', f'{name}.mp4'))
-
-# the trailer, 1080p for the web
-run('-i', os.path.join(GAME, r'Artifacts\Trailer\Steelwright-Publisher-4K.mp4'), '-vf', 'scale=1920:-2:flags=lanczos,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart',
-    os.path.join(OUT, 'video', 'trailer.mp4'))
+# the trailer, 1080p60 for the web
+run('-i', TRAILER, '-vf', f'scale=1920:-2:flags=lanczos:{TO_709},format=yuv420p', '-c:v', 'libx264', '-preset', 'slow',
+    '-crf', '24', *TAGS, '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', os.path.join(OUT, 'video', 'trailer.mp4'))
 print('done')

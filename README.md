@@ -40,11 +40,11 @@ Then open <http://localhost:8000>.
 | `css/style.css` | All styles; colours and fonts are the variables at the top |
 | `js/main.js` | Menu, scroll reveals, clips that play only on screen, era carousel, trailer modal, screenshot lightbox |
 | `assets/img/` | Screenshots as WebP at 1920 and 960 px wide, logo, icons, `og-image.jpg` (social preview) |
-| `assets/video/` | Short silent loops (hero, features, closing) and `trailer.mp4` (1080p, about 35 MB) |
+| `assets/video/` | Short silent 60 fps loops (hero, features, closing) and `trailer.mp4` (1080p60, about 45 MB) |
 | `assets/fonts/` | Big Shoulders Stencil, Barlow, Barlow Semi Condensed and IBM Plex Mono, with their SIL Open Font License texts |
-| `tools/build_media.py` | Rebuilds `assets/` from the game's trailer footage and fonts (needs Pillow and ffmpeg; paths at the top) |
+| `tools/build_media.py` | Rebuilds `assets/` from the 60 fps takes the trailer is cut from, the finished trailer and the game's fonts (needs Pillow and ffmpeg; paths at the top) |
 
-All footage and screenshots are captured in the game. GitHub refuses files over 100 MB, so keep any new trailer under that (the build script encodes it at about 35 MB).
+All footage and screenshots are captured in the game. GitHub refuses files over 100 MB and warns above 50 MB, so keep any new trailer under 50 MB (the build script encodes it at about 45 MB).
 
 ## Common edits
 
