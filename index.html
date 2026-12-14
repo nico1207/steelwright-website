@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steelwright · First-person co-op factory building</title>
+<meta name="description" content="Steelwright is a first-person factory building game for 1–4 players. Start with an axe and a workbench, then build your way through steam, electricity, chemistry and heavy industry, together.">
+<meta name="theme-color" content="#14191d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steelwright · First-person co-op factory building">
+<meta property="og:description" content="Start with an axe. End with an industry. A first-person factory building game for 1–4 players.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/BigShouldersStencil-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#game">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="Steelwright, back to top"><img src="assets/img/logo-640.webp" alt="Steelwright" width="640" height="217"></a>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="#game">The game</a>
+    <a href="#eras">Eras</a>
+    <a href="#coop">Co-op</a>
+    <a href="#world">World</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="btn btn-small js-trailer" type="button"><span class="play" aria-hidden="true"></span>Trailer</button>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero-video js-autoplay" muted loop playsinline preload="auto" poster="assets/img/hero-1920.jpg" aria-hidden="true">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <h1 class="visually-hidden">Steelwright</h1>
+      <img class="hero-logo" src="assets/img/logo.png" alt="Steelwright" width="1280" height="433">
+      <p class="hero-tag">Start with an axe.<br>End with an industry.</p>
+      <p class="hero-sub">First-person factory building for 1–4 players</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary js-trailer" type="button"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+        <span class="release-chip">Coming 2028 · PC</span>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#game" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Chop</span><span>Mine</span><span>Smelt</span><span>Cast</span><span>Build</span><span>Power</span><span>Automate</span><span>Expand</span><span>Together</span>
+      <span>Chop</span><span>Mine</span><span>Smelt</span><span>Cast</span><span>Build</span><span>Power</span><span>Automate</span><span>Expand</span><span>Together</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro" id="game">
+    <div class="wrap">
+      <p class="kicker reveal">The game</p>
+      <h2 class="reveal">From a workbench<br>to a working industry</h2>
+      <div class="intro-grid">
+        <p class="lead reveal">Steelwright drops you and your friends on a wild island with nothing but hand tools. Chop the first tree, dig the first copper, pour the first ingot. Then build the machines that do it for you, and the machines that build those.</p>
+        <p class="reveal">Every era brings a harder engineering problem and a better way to solve it: hotter furnaces, steam engines, power grids, chemical plants, oil platforms. You place every machine, lay every pipe and hang every wire yourself, in first person, in a world you can walk through and climb.</p>
+      </div>
+      <ul class="facts reveal">
+        <li><strong>1–4</strong><span>players, online co-op or solo</span></li>
+        <li><strong>8</strong><span>industrial eras to climb</span></li>
+        <li><strong>100s</strong><span>of machines, items and recipes</span></li>
+        <li><strong>∞</strong><span>ways to lay out your factory</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" aria-label="Features">
+    <article class="feature">
+      <div class="feature-media reveal">
+        <video class="js-autoplay" muted loop playsinline preload="none" poster="assets/img/casting-1920.webp" aria-label="Molten copper running down a casting channel into ingot moulds">
+          <source src="assets/video/casting.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="feature-text reveal">
+        <p class="num">01</p>
+        <h3>Start by hand</h3>
+        <p>Fell trees, mine ore seams, saw planks at the workbench and hammer at the anvil. Fire a brick furnace and watch molten copper run down a channel you laid yourself. Hard-won first steps make every machine that follows feel earned.</p>
+      </div>
+    </article>
+
+    <article class="feature flip">
+      <div class="feature-media reveal">
+        <video class="js-autoplay" muted loop playsinline preload="none" poster="assets/img/steam-engine-1920.webp" aria-label="A steam engine driving a crusher through a spinning shaft">
+          <source src="assets/video/steam.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="feature-text reveal">
+        <p class="num">02</p>
+        <h3>Let steam take over</h3>
+        <p>Build a boiler, couple an engine and send power down spinning shafts. What took your arms an afternoon now runs on its own, so you can move on to the next problem: electricity, circuits and a grid strung between poles.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-media reveal">
+        <video class="js-autoplay" muted loop playsinline preload="none" poster="assets/img/crew-1920.webp" aria-label="Two players running toward their chemical plant">
+          <source src="assets/video/crew.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="feature-text reveal">
+        <p class="num">03</p>
+        <h3>Build it together</h3>
+        <p>Up to four engineers share one world. One mines, one wires the grid, one runs the refinery, and nobody is locked into a role. Split up to work in parallel, then come together to bring the next big machine online.</p>
+      </div>
+    </article>
+
+    <article class="feature flip">
+      <div class="feature-media reveal">
+        <video class="js-autoplay" muted loop playsinline preload="none" poster="assets/img/blast-1920.webp" aria-label="A blasting charge throwing up a cloud of rock">
+          <source src="assets/video/blast.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="feature-text reveal">
+        <p class="num">04</p>
+        <h3>Shape the island</h3>
+        <p>The whole world can be dug. Tunnel after an ore vein, level ground for foundations, or set a charge and clear the hillside in one go. Mountains, rivers, waterfalls, caves and coast are all part of your building site.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-media reveal">
+        <video class="js-autoplay" muted loop playsinline preload="none" poster="assets/img/boat-1920.webp" aria-label="A work boat crossing the sea toward an offshore oil platform">
+          <source src="assets/video/boat.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="feature-text reveal">
+        <p class="num">05</p>
+        <h3>Go further</h3>
+        <p>Drive a buggy across the island to far-off ore fields. Take a work boat out to sea and raise an offshore oil rig. The further your industry reaches, the more of the island becomes yours.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ERAS -->
+  <section class="eras" id="eras">
+    <div class="wrap">
+      <p class="kicker reveal">The journey</p>
+      <div class="eras-head">
+        <h2 class="reveal">Eight eras of industry</h2>
+        <div class="eras-arrows">
+          <button type="button" class="arrow js-eras-prev" aria-label="Previous eras">←</button>
+          <button type="button" class="arrow js-eras-next" aria-label="Next eras">→</button>
+        </div>
+      </div>
+      <p class="lead reveal">Each era has its own machines, materials and look. Unlock one by mastering the last.</p>
+    </div>
+    <ol class="eras-track" id="eras-track">
+      <li class="era" style="--era:#8a5a34">
+        <img src="assets/img/ingots-960.webp" alt="Copper ingots cooling in their moulds" loading="lazy" width="960" height="540">
+        <div class="era-body"><span class="era-num">I</span><h3>Mechanical</h3><p class="era-theme">The Workshop</p><p>Hand tools, kilns, brick furnaces and casting. Bronze, then iron.</p></div>
+      </li>
+      <li class="era" style="--era:#2f5d4a">
+        <img src="assets/img/steam-engine-960.webp" alt="A green steam engine beside a brick boiler" loading="lazy" width="960" height="540">
+        <div class="era-body"><span class="era-num">II</span><h3>Steam</h3><p class="era-theme">The Boilerworks</p><p>Boilers, engines and shafts. Steel, rubber and the first spark of electricity.</p></div>
+      </li>
+      <li class="era" style="--era:#4f6f6e">
+        <img src="assets/img/powerhouse-960.webp" alt="A row of teal electric machines" loading="lazy" width="960" height="540">
+        <div class="era-body"><span class="era-num">III</span><h3>Electrification</h3><p class="era-theme">The Powerhouse</p><p>Dynamos, power grids, circuits and the electric blast furnace. Aluminium.</p></div>
+      </li>
+      <li class="era" style="--era:#d9d6cc">
+        <img src="assets/img/plant-960.webp" alt="A chemical plant with tall white columns" loading="lazy" width="960" height="540">
+        <div class="era-body"><span class="era-num">IV</span><h3>Chemical industry</h3><p class="era-theme">The Process plant</p><p>Greenhouses, diesel, acids, plastics and batteries. Stainless steel.</p></div>
+      </li>
+      <li class="era" style="--era:#c86a2e">
+        <img src="assets/img/oil-rig-960.webp" alt="An offshore oil rig at sea" loading="lazy" width="960" height="540">
+        <div class="era-body"><span class="era-num">V</span><h3>Heavy industry</h3><p class="era-theme">The Foundry</p><p>Offshore oil, refining and cracking, precious metals and titanium.</p></div>
+      </li>
+      <li class="era era-future" style="--era:#3f78c0">
+        <div class="era-art" aria-hidden="true"><span>VI</span></div>
+        <div class="era-body"><span class="era-num">VI</span><h3>Precision technology</h3><p class="era-theme">The Cleanline</p><p>Electronics, cleanrooms and robotics.</p></div>
+      </li>
+      <li class="era era-future" style="--era:#22304d">
+        <div class="era-art" aria-hidden="true"><span>VII</span></div>
+        <div class="era-body"><span class="era-num">VII</span><h3>Nuclear and fusion</h3><p class="era-theme">Containment</p><p>Reactors, shielding and the power to run it all.</p></div>
+      </li>
+      <li class="era era-future" style="--era:#b08d3c">
+        <div class="era-art" aria-hidden="true"><span>VIII</span></div>
+        <div class="era-body"><span class="era-num">VIII</span><h3>Planetary engineering</h3><p class="era-theme">Orbital</p><p>Megafactories and one last project bigger than the island.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- CO-OP -->
+  <section class="coop" id="coop">
+    <div class="coop-bg"><img src="assets/img/crew-plant-1920.webp" alt="" loading="lazy" width="1920" height="1080"></div>
+    <div class="wrap coop-inner">
+      <p class="kicker reveal">Co-op</p>
+      <h2 class="reveal">Better with a crew</h2>
+      <ul class="coop-list">
+        <li class="reveal"><h3>Invite friends on Steam</h3><p>Open your world with one click, send an invite or share a code. LAN and direct connections work too.</p></li>
+        <li class="reveal"><h3>Drop in any time</h3><p>Friends can join a world that's already running and pick up right where the factory is.</p></li>
+        <li class="reveal"><h3>No fixed roles</h3><p>Specialise if you like, swap jobs whenever you want. Everyone can build everything.</p></li>
+        <li class="reveal"><h3>Plan it together</h3><p>A shared map with pins and pings, chat, and a board of goals the whole crew works through.</p></li>
+      </ul>
+      <p class="coop-solo reveal">Prefer to build alone? Every era is fully playable solo.</p>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section class="world" id="world">
+    <div class="wrap">
+      <p class="kicker reveal">The world</p>
+      <h2 class="reveal">An island worth building on</h2>
+      <p class="lead reveal">Every world is generated fresh: eroded mountains, winding rivers, waterfalls, caves and open sea, with ore hidden in the rock for you to find.</p>
+      <div class="bento">
+        <figure class="b-big reveal"><img src="assets/img/vista-1920.webp" alt="Snow-capped mountains above a turquoise bay" loading="lazy" width="1920" height="1080"><figcaption>Mountains and fjords</figcaption></figure>
+        <figure class="reveal"><img src="assets/img/river-960.webp" alt="A river falling over a waterfall through green hills" loading="lazy" width="960" height="540"><figcaption>Rivers and waterfalls</figcaption></figure>
+        <figure class="reveal"><img src="assets/img/mine-960.webp" alt="A pickaxe breaking into a copper ore seam" loading="lazy" width="960" height="540"><figcaption>Ore in the rock</figcaption></figure>
+        <figure class="reveal"><img src="assets/img/buggy-960.webp" alt="A player driving a white buggy past a factory" loading="lazy" width="960" height="540"><figcaption>Drive</figcaption></figure>
+        <figure class="reveal"><img src="assets/img/sea-960.webp" alt="Sunset over open sea" loading="lazy" width="960" height="540"><figcaption>Open sea</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAILER -->
+  <section class="trailer" id="trailer">
+    <div class="wrap">
+      <p class="kicker reveal">Trailer</p>
+      <h2 class="reveal">See it in motion</h2>
+      <div class="trailer-frame reveal">
+        <video controls preload="none" poster="assets/img/hero-1920.jpg">
+          <source src="assets/video/trailer.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="assets/video/trailer.mp4">Download the trailer</a>.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <p class="kicker reveal">Gallery</p>
+      <h2 class="reveal">Screenshots</h2>
+      <div class="grid" id="grid">
+        <button class="shot reveal" data-full="assets/img/hero-1920.webp"><img src="assets/img/hero-960.webp" alt="A chemical plant beside a lake at golden hour" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/casting-1920.webp"><img src="assets/img/casting-960.webp" alt="Molten copper in a casting channel" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/flywheel-1920.webp"><img src="assets/img/flywheel-960.webp" alt="Close-up of a steam engine flywheel" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/refinery-night-1920.webp"><img src="assets/img/refinery-night-960.webp" alt="The plant lit up at night" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/fell-1920.webp"><img src="assets/img/fell-960.webp" alt="Felling a tree with a stone axe" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/oil-rig-1920.webp"><img src="assets/img/oil-rig-960.webp" alt="An offshore oil rig" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/placement-1920.webp"><img src="assets/img/placement-960.webp" alt="Placing a machine with the green build preview" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/columns-1920.webp"><img src="assets/img/columns-960.webp" alt="Distillation columns with orange railings" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/falls-1920.webp"><img src="assets/img/falls-960.webp" alt="A waterfall pouring into a pool" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/saw-1920.webp"><img src="assets/img/saw-960.webp" alt="Sawing a plank at the workbench" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/workshop-smoke-1920.webp"><img src="assets/img/workshop-smoke-960.webp" alt="A smoking steam workshop by the water" loading="lazy" width="960" height="540"></button>
+        <button class="shot reveal" data-full="assets/img/tower-1920.webp"><img src="assets/img/tower-960.webp" alt="A copper-banded tower behind a glass warehouse" loading="lazy" width="960" height="540"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap wrap-narrow">
+      <p class="kicker reveal">FAQ</p>
+      <h2 class="reveal">Questions</h2>
+      <details class="reveal"><summary>What kind of game is Steelwright?</summary><p>A first-person factory building game. You gather resources by hand, build machines that process them, connect those machines with power lines, pipes and item tubes, and grow a small workshop into a full industrial plant across eight eras of technology.</p></details>
+      <details class="reveal"><summary>Can I play alone?</summary><p>Yes. The whole game is playable solo. Co-op is there when you want company, never required.</p></details>
+      <details class="reveal"><summary>How does multiplayer work?</summary><p>One player hosts the world and up to three friends join, through Steam invites and lobbies or over LAN. Friends can drop into a world that's already running.</p></details>
+      <details class="reveal"><summary>Which platforms will it be on?</summary><p>Steelwright is coming to PC on Steam.</p></details>
+      <details class="reveal"><summary>When does it come out?</summary><p>Steelwright is planned for release in 2028.</p></details>
+      <details class="reveal"><summary>Do I need to know other factory games?</summary><p>No. The early eras teach everything step by step with a board of goals, and the complexity grows as you go. Veterans of deep tech mods will find plenty to chew on in the later eras.</p></details>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <video class="closing-video js-autoplay" muted loop playsinline preload="none" poster="assets/img/refinery-night-1920.webp" aria-hidden="true">
+      <source src="assets/video/refinery.mp4" type="video/mp4">
+    </video>
+    <div class="closing-shade"></div>
+    <div class="wrap closing-inner">
+      <h2 class="reveal">The furnace is lit</h2>
+      <p class="lead reveal">Steelwright is coming to PC in 2028.</p>
+      <div class="hero-cta reveal">
+        <button class="btn btn-primary js-trailer" type="button"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <img src="assets/img/logo-640.webp" alt="Steelwright" width="640" height="217" loading="lazy">
+    <p>© 2026 Steelwright. All footage captured in game.</p>
+  </div>
+</footer>
+
+<!-- trailer modal -->
+<dialog class="modal" id="trailer-modal" aria-label="Steelwright trailer">
+  <button class="modal-close" type="button" aria-label="Close">×</button>
+  <video id="trailer-video" controls preload="none" poster="assets/img/hero-1920.jpg">
+    <source src="assets/video/trailer.mp4" type="video/mp4">
+  </video>
+</dialog>
+
+<!-- lightbox -->
+<dialog class="modal lightbox" id="lightbox" aria-label="Screenshot">
+  <button class="modal-close" type="button" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous screenshot">←</button>
+  <img id="lightbox-img" alt="">
+  <button class="lb-nav lb-next" type="button" aria-label="Next screenshot">→</button>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
