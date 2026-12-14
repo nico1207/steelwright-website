@@ -18,9 +18,11 @@ The marketing website for **Steelwright**, a first-person co-op factory building
 
 The `.nojekyll` file tells GitHub Pages to serve the files as they are.
 
-### After the first publish
+The site is live at <https://nico1207.github.io/steelwright-website/>.
 
-Social networks need an absolute address for the preview image. Once you know the site's address, change the `og:image` line in `index.html` to the full URL, for example `https://<your-account>.github.io/<repository>/assets/img/og-image.jpg`.
+### Moving to another address
+
+Social networks need an absolute address for the preview image, so the `og:url` and `og:image` lines in `index.html` hold the full live URL. Update both if the site moves, for example to a custom domain.
 
 ## Preview locally
 
